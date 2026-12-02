@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kas Kita, Catatan Keuangan Sederhana</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+<p class="eyebrow">CATATAN KEUANGAN HARIAN</p>
+<h1>Kas <span>Kita</span></h1>
+<p class="sub">Catat setiap uang yang masuk dan keluar, lalu saldo terhitung otomatis. Sesimpel itu, tanpa ribet.</p>
+</div>
+
+<div class="cards">
+<div class="card saldo-card"><div class="label"><span class="dot dot-green"></span>SALDO SEKARANG</div><div class="nilai saldo" id="saldo">Rp0</div><div class="catatan">Sisa uang yang masih dipegang</div></div>
+<div class="card"><div class="label"><span class="dot dot-green"></span>TOTAL PEMASUKAN</div><div class="nilai masuk" id="masuk">Rp0</div><div class="catatan" id="subMasuk">Dari 0 catatan masuk</div></div>
+<div class="card"><div class="label"><span class="dot dot-red"></span>TOTAL PENGELUARAN</div><div class="nilai keluar" id="keluar">Rp0</div><div class="catatan" id="subKeluar">Dari 0 catatan keluar</div></div>
+<div class="card"><div class="label"><span class="dot dot-amber"></span>TOTAL TRANSAKSI</div><div class="nilai" id="total">0</div><div class="catatan">Semua catatan yang tersimpan di halaman ini</div></div>
+</div>
+
+<div class="main">
+<div class="panel">
+<h2>Transaksi</h2>
+<p class="panel-sub">Isi keterangannya, pilih jenisnya, masukkan jumlahnya. Saldo langsung berubah.</p>
+<div class="toggle">
+<button type="button" class="toggle-btn aktif" id="btnMasuk" onclick="pilihJenis('pemasukan')">Pemasukan</button>
+<button type="button" class="toggle-btn" id="btnKeluar" onclick="pilihJenis('pengeluaran')">Pengeluaran</button>
+</div>
+<input type="hidden" id="jenis" value="pemasukan">
+<label>Keterangan<input id="keterangan" placeholder="Contoh: Jajan kantin"></label>
+<label>Jumlah Rupiah<input id="jumlah" type="number" min="1" placeholder="Contoh: 15000" oninput="pratinjau()"><small id="pratinjauJumlah"></small></label>
+<label>Tanggal<input id="tanggal" type="date"></label>
+<label>Kategori<select id="kategori"><option value="Umum" selected>Umum</option><option value="Uang Saku">Uang Saku</option><option value="Jajan">Jajan</option><option value="Sekolah">Sekolah</option><option value="Transport">Transport</option><option value="Pulsa">Pulsa</option><option value="Lainnya">Lainnya</option></select></label>
+<button onclick="simpan()">Simpan</button>
+<div class="pesan" id="pesan"></div>
+</div>
+
+<div class="panel">
+<div class="riwayat-head">
+<h2>Riwayat Transaksi</h2>
+<div class="cari-wrap"><input id="cari" placeholder="Cari keterangan atau kategori" oninput="muat()"></div>
+</div>
+<div class="pills">
+<button type="button" class="pill aktif" id="pillSemua" onclick="aturFilter('')">Semua</button>
+<button type="button" class="pill" id="pillMasuk" onclick="aturFilter('pemasukan')">Pemasukan</button>
+<button type="button" class="pill" id="pillKeluar" onclick="aturFilter('pengeluaran')">Pengeluaran</button>
+</div>
+<input type="hidden" id="filterJenis" value="">
+<div id="daftar"></div>
+</div>
+</div>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay" style="display:none">
+<div class="modal">
+<h3 id="modalJudul"></h3>
+<p id="modalPesan"></p>
+<div class="modal-btns">
+<button type="button" class="btn-batal" onclick="tutupModal(false)">Batal</button>
+<button type="button" class="btn-ya" id="modalYa" onclick="tutupModal(true)">Ya</button>
+</div>
+</div>
+</div>
+
+<script src="{{ url_for('static', filename='api.js') }}"></script>
+<script>
+var BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+function rupiah(n) {
+  var teks = String(Math.round(Number(n) || 0));
+  var hasil = "";
+  while (teks.length > 3) { hasil = "." + teks.slice(-3) + hasil; teks = teks.slice(0, -3); }
+  return "Rp" + teks + hasil;
+}
+function formatTanggal(iso) {
+  var bagian = String(iso || "").split("-");
+  if (bagian.length !== 3) return iso;
+  return Number(bagian[2]) + " " + BULAN[Number(bagian[1]) - 1] + " " + bagian[0];
+}
+function pratinjau() {
+  var nilai = document.getElementById("jumlah").value;
+  document.getElementById("pratinjauJumlah").textContent = nilai ? rupiah(nilai) : "";
+}
+var aksiModal = null;
+function bukaModal(judul, pesan, teksYa, kelasYa, callback) {
+  document.getElementById("modalJudul").textContent = judul;
+  document.getElementById("modalPesan").textContent = pesan;
+  var tombolYa = document.getElementById("modalYa");
+  tombolYa.textContent = teksYa;
+  tombolYa.className = "btn-ya " + kelasYa;
+  aksiModal = callback;
+  document.getElementById("modalOverlay").style.display = "flex";
+}
+function tutupModal(ya) {
+  document.getElementById("modalOverlay").style.display = "none";
+  var callback = aksiModal;
+  aksiModal = null;
+  if (ya && callback) callback();
+}
+function pilihJenis(jenis) {
+  document.getElementById("jenis").value = jenis;
+  document.getElementById("btnMasuk").classList.toggle("aktif", jenis === "pemasukan");
+  document.getElementById("btnKeluar").classList.toggle("aktif", jenis === "pengeluaran");
+}
+function aturFilter(jenis) {
+  document.getElementById("filterJenis").value = jenis;
+  document.getElementById("pillSemua").classList.toggle("aktif", jenis === "");
+  document.getElementById("pillMasuk").classList.toggle("aktif", jenis === "pemasukan");
+  document.getElementById("pillKeluar").classList.toggle("aktif", jenis === "pengeluaran");
+  muat();
+}
+async function muat() {
+  const cari = document.getElementById("cari").value;
+  const jenis = document.getElementById("filterJenis").value;
+  const s = await ambilRingkasan();
+  document.getElementById("saldo").textContent = rupiah(s.saldo);
+  document.getElementById("masuk").textContent = rupiah(s.total_pemasukan);
+  document.getElementById("keluar").textContent = rupiah(s.total_pengeluaran);
+  document.getElementById("total").textContent = s.total_transaksi;
+  const semua = await ambilTransaksi("", "");
+  var jumlahMasuk = 0;
+  var jumlahKeluar = 0;
+  semua.forEach(function(item) {
+    if (item.jenis === "Pemasukan") jumlahMasuk++;
+    else jumlahKeluar++;
+  });
+  document.getElementById("subMasuk").textContent = "Dari " + jumlahMasuk + " catatan masuk";
+  document.getElementById("subKeluar").textContent = "Dari " + jumlahKeluar + " catatan keluar";
+  const data = await ambilTransaksi(cari, jenis);
+  const daftar = document.getElementById("daftar");
+  daftar.innerHTML = "";
+  var saldoJalan = 0;
+  var saldoPerItem = {};
+  semua.forEach(function(item) {
+    saldoJalan = saldoJalan + item.efek_saldo;
+    saldoPerItem[item.id_transaksi] = saldoJalan;
+  });
+  data.forEach(function(item) {
+    const masuk = item.jenis === "Pemasukan";
+    const div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = "<div class='ikon " + (masuk ? "ikon-masuk" : "ikon-keluar") + "'>" + (masuk ? "↑" : "↓") + "</div><div class='item-tengah'><div class='item-judul'>" + item.keterangan + "</div><div class='item-meta'>" + formatTanggal(item.tanggal) + " &nbsp; " + item.kategori + " &nbsp; " + item.id_transaksi + " &nbsp; <span class='saldo-item'>Saldo " + rupiah(saldoPerItem[item.id_transaksi]) + "</span></div></div><div class='item-kanan'><div class='item-jumlah " + (masuk ? "masuk" : "keluar") + "'>" + (masuk ? "Masuk " : "Keluar ") + rupiah(item.jumlah) + "</div><button class='ghost' onclick=\"hapus('" + item.id_transaksi + "', '" + item.keterangan.replace(/'/g, '') + "', '" + item.jenis + "', " + item.jumlah + ")\">Hapus</button></div>";
+    daftar.appendChild(div);
+  });
+  if (data.length === 0) {
+    daftar.innerHTML = "<p class='kosong'>Belum ada transaksi yang cocok.</p>";
+  }
+}
+async function simpan() {
+  const pesan = document.getElementById("pesan");
+  const body = {
+    keterangan: document.getElementById("keterangan").value,
+    jumlah: Number(document.getElementById("jumlah").value),
+    jenis: document.getElementById("jenis").value,
+    tanggal: document.getElementById("tanggal").value,
+    kategori: document.getElementById("kategori").value
+  };
+  var rincian = body.jenis + " " + rupiah(body.jumlah) + " untuk " + body.keterangan + " (" + (body.kategori || "Umum") + ").";
+  bukaModal("Simpan transaksi ini?", "Catatan " + rincian + " Catatan akan tersimpan dan saldo dihitung ulang.", "Ya, Simpan", "btn-ya-simpan", async function() {
+    const hasil = await tambahTransaksi(body);
+    const data = hasil.data;
+    if (!hasil.ok) { pesan.textContent = data.pesan || "Gagal menyimpan, periksa lagi isianmu."; return; }
+    pesan.textContent = "Transaksi tersimpan.";
+    document.getElementById("keterangan").value = "";
+    document.getElementById("jumlah").value = "";
+    muat();
+  });
+}
+async function hapus(id, keterangan, jenis, jumlah) {
+  bukaModal("Hapus transaksi ini?", "Catatan " + keterangan + " (" + id + "). " + jenis + " " + rupiah(jumlah) + ". Catatan akan hilang dan saldo dihitung ulang.", "Ya, Hapus", "btn-ya-hapus", async function() {
+    await hapusTransaksi(id);
+    muat();
+  });
+}
+muat();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap");
+body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; background: #050807; color: #E8F5EE; margin: 0; padding: 24px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.hero { background: linear-gradient(135deg, #0E5A35 0%, #0A2E1D 55%, #061A10 100%); border: 1px solid rgba(0, 213, 99, 0.25); border-radius: 24px; padding: 32px; margin-bottom: 20px; box-shadow: 0 0 40px rgba(0, 213, 99, 0.12); }
+.eyebrow { color: #00D563; letter-spacing: 2px; font-size: 13px; font-weight: 700; margin: 0 0 12px 0; }
+h1 { color: #FFFFFF; font-size: 44px; margin: 0 0 12px 0; }
+h1 span { color: #00D563; }
+.sub { color: #C9DCD2; margin: 0; font-size: 17px; line-height: 1.5; max-width: 640px; }
+.cards { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.card { background: #0E1B14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 20px; flex: 1; min-width: 200px; }
+.saldo-card { background: linear-gradient(135deg, #0E9E4E 0%, #0B6B35 100%); border-color: rgba(0, 213, 99, 0.5); box-shadow: 0 0 32px rgba(0, 213, 99, 0.28); }
+.saldo-card .label, .saldo-card .catatan { color: #D8FFE9; }
+.card .label { font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #9DB8A6; display: flex; align-items: center; gap: 8px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot-green { background: #00D563; }
+.dot-red { background: #FF6B6B; }
+.dot-amber { background: #F5A623; }
+.card .nilai { font-size: 30px; font-weight: 800; margin: 10px 0 6px 0; color: #FFFFFF; }
+.card .catatan { font-size: 13px; color: #9DB8A6; }
+.masuk { color: #00D563; }
+.keluar { color: #FF6B6B; }
+.saldo { color: #FFFFFF; }
+.main { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.main .panel { flex: 1; min-width: 320px; }
+.panel { background: #0E1B14; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 22px; margin-bottom: 20px; }
+.panel h2 { margin: 0 0 8px 0; font-size: 20px; color: #FFFFFF; }
+.panel-sub { color: #9DB8A6; font-size: 14px; line-height: 1.5; margin: 0 0 16px 0; }
+.toggle { display: flex; background: #0A120D; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 5px; gap: 5px; margin-bottom: 16px; }
+.toggle-btn { flex: 1; background: transparent; color: #9DB8A6; border: none; padding: 11px; border-radius: 9px; cursor: pointer; font-size: 15px; font-weight: 700; }
+.toggle-btn.aktif { background: #00D563; color: #04140A; }
+.panel label { display: block; font-size: 14px; font-weight: 600; color: #E8F5EE; margin-bottom: 12px; }
+.panel input, .panel select { width: 100%; padding: 11px; background: #0A120D; color: #E8F5EE; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; margin-top: 6px; box-sizing: border-box; color-scheme: dark; }
+.panel input::placeholder { color: #6B8577; }
+.panel small { color: #00D563; font-size: 13px; }
+button { background: #00D563; color: #04140A; border: none; padding: 12px 20px; border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 700; }
+button.ghost { background: rgba(255, 255, 255, 0.08); color: #E8F5EE; padding: 8px 12px; font-size: 13px; }
+.riwayat-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.riwayat-head h2 { margin: 0; }
+.cari-wrap input { width: 260px; max-width: 100%; padding: 10px 12px; background: #0A120D; color: #E8F5EE; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; box-sizing: border-box; }
+.cari-wrap input::placeholder { color: #6B8577; }
+.pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.pill { background: transparent; color: #C9DCD2; border: 1px solid rgba(255, 255, 255, 0.2); padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.pill.aktif { background: #00D563; color: #04140A; border-color: #00D563; }
+.item { display: flex; gap: 12px; align-items: center; padding: 14px 4px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.ikon { width: 42px; height: 42px; min-width: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; }
+.ikon-masuk { background: rgba(0, 213, 99, 0.15); color: #00D563; }
+.ikon-keluar { background: rgba(255, 107, 107, 0.15); color: #FF6B6B; }
+.item-tengah { flex: 1; min-width: 0; }
+.item-judul { font-weight: 700; color: #FFFFFF; }
+.item-meta { font-size: 13px; color: #9DB8A6; margin-top: 4px; }
+.saldo-item { background: rgba(255, 255, 255, 0.08); color: #C9DCD2; border-radius: 999px; padding: 2px 8px; }
+.item-kanan { text-align: right; }
+.item-jumlah { font-weight: 800; font-size: 15px; margin-bottom: 6px; white-space: nowrap; }
+.kosong { color: #9DB8A6; }
+.pesan { margin-top: 10px; font-size: 14px; color: #00D563; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.modal { background: #0E1B14; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 28px; max-width: 480px; width: 100%; }
+.modal h3 { margin: 0 0 12px 0; font-size: 24px; color: #FFFFFF; }
+.modal p { margin: 0 0 22px 0; color: #C9DCD2; font-size: 16px; line-height: 1.5; }
+.modal-btns { display: flex; gap: 12px; }
+.modal-btns button { flex: 1; padding: 14px; border-radius: 12px; font-size: 16px; }
+.btn-batal { background: transparent !important; color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.3) !important; }
+.btn-ya-hapus { background: #E5484D !important; color: #FFFFFF !important; }
+.btn-ya-simpan { background: #00D563 !important; color: #04140A !important; }
